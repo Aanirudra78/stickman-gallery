@@ -388,6 +388,493 @@ const PROPS = {
     oval(ctx, 130, 150, 38, 38, { fill: "#f5c84c", stroke: a.ink, w: 2.5, rnd: r });
     pen(ctx, [[112, 150], [124, 166], [150, 134]], { w: 5, color: a.ink, jitter: 0.4, rnd: r });
   },
+  clock(ctx, r, a) {
+    oval(ctx, 130, 130, 72, 72, { fill: "#ffffff", stroke: a.ink, w: 5, rnd: r });
+    pen(ctx, [[130, 130], [130, 82]], { w: 5, color: a.ink, rnd: r });
+    pen(ctx, [[130, 130], [166, 148]], { w: 4, color: "#d7372c", rnd: r });
+    oval(ctx, 130, 130, 5, 5, { fill: a.ink, rnd: r });
+  },
+  water(ctx, r, a) {
+    pen(ctx, [[80, 50], [105, 220], [155, 220], [180, 50]], { w: 5, color: a.ink, close: true, jitter: 0.6, rnd: r });
+    ctx.fillStyle = "#9fd4f2"; ctx.beginPath(); ctx.moveTo(88, 95); ctx.lineTo(172, 95); ctx.lineTo(154, 216); ctx.lineTo(106, 216); ctx.closePath(); ctx.fill();
+  },
+  exam(ctx, r, a) {
+    pen(ctx, [[70, 40], [190, 40], [190, 220], [70, 220]], { w: 5, color: a.ink, close: true, jitter: 0.5, rnd: r });
+    for (const y of [80, 115, 150]) pen(ctx, [[85, y], [175, y]], { w: 3, color: a.ink, jitter: 0.4, rnd: r });
+    pen(ctx, [[95, 185], [115, 205], [150, 172]], { w: 6, color: "#d7372c", jitter: 0.4, rnd: r });
+  },
+  bed(ctx, r, a) {
+    pen(ctx, [[35, 100], [55, 100], [55, 180], [35, 180]], { w: 5, color: a.ink, jitter: 0.4, rnd: r });
+    pen(ctx, [[55, 130], [225, 130], [225, 180]], { w: 5, color: a.ink, jitter: 0.5, rnd: r });
+    ctx.fillStyle = a.accent; ctx.fillRect(60, 132, 160, 26);
+    oval(ctx, 85, 116, 26, 12, { fill: "#ffffff", stroke: a.ink, w: 3, rnd: r });
+    pen(ctx, [[45, 156], [45, 210]], { w: 6, color: a.ink, rnd: r });
+    pen(ctx, [[210, 156], [210, 210]], { w: 6, color: a.ink, rnd: r });
+  },
+  sun(ctx, r, a) {
+    oval(ctx, 130, 130, 46, 46, { fill: "#f5c84c", stroke: "#e8b93c", w: 4, rnd: r });
+    for (let i = 0; i < 8; i++) {
+      const t = i * Math.PI / 4;
+      pen(ctx, [[130 + Math.cos(t) * 58, 130 + Math.sin(t) * 58], [130 + Math.cos(t) * 84, 130 + Math.sin(t) * 84]], { w: 4, color: "#e8b93c", jitter: 0.5, rnd: r });
+    }
+  },
+  flower(ctx, r, a) {
+    pen(ctx, [[130, 150], [124, 225]], { w: 5, color: "#4c8f4c", jitter: 0.6, rnd: r });
+    oval(ctx, 106, 190, 16, 7, { fill: "#7fc98f", rot: -0.5, rnd: r });
+    for (let i = 0; i < 6; i++) {
+      const t = i * Math.PI / 3 - Math.PI / 2;
+      oval(ctx, 130 + Math.cos(t) * 30, 118 + Math.sin(t) * 30, 18, 18, { fill: "#f2a0bd", stroke: a.ink, w: 2.5, rnd: r });
+    }
+    oval(ctx, 130, 118, 15, 15, { fill: "#f5c84c", stroke: a.ink, w: 2.5, rnd: r });
+  },
+  car(ctx, r, a) {
+    pen(ctx, [[40, 165], [40, 130], [80, 130], [100, 95], [175, 95], [195, 130], [220, 130], [220, 165]], { w: 5, color: a.ink, close: true, jitter: 0.6, rnd: r });
+    pen(ctx, [[108, 100], [108, 130], [168, 130], [168, 100]], { w: 3.5, color: a.ink, close: true, jitter: 0.4, rnd: r });
+    oval(ctx, 80, 168, 18, 18, { fill: a.ink, rnd: r });
+    oval(ctx, 180, 168, 18, 18, { fill: a.ink, rnd: r });
+  },
+  bus(ctx, r, a) {
+    pen(ctx, [[35, 95], [225, 95], [225, 165], [35, 165]], { w: 5, color: a.ink, close: true, jitter: 0.6, rnd: r });
+    ctx.fillStyle = a.accent; ctx.fillRect(38, 98, 184, 30);
+    for (const x of [55, 105, 155, 200]) pen(ctx, [[x, 100], [x, 128]], { w: 3, color: "#ffffff", jitter: 0.2, rnd: r });
+    oval(ctx, 70, 168, 16, 16, { fill: a.ink, rnd: r });
+    oval(ctx, 190, 168, 16, 16, { fill: a.ink, rnd: r });
+  },
+  train(ctx, r, a) {
+    pen(ctx, [[55, 175], [55, 70], [165, 70], [205, 110], [205, 175]], { w: 5, color: a.ink, close: true, jitter: 0.5, rnd: r });
+    oval(ctx, 95, 105, 22, 22, { fill: a.accent, stroke: a.ink, w: 3, rnd: r });
+    pen(ctx, [[135, 90], [195, 90]], { w: 3, color: a.ink, jitter: 0.3, rnd: r });
+    pen(ctx, [[135, 120], [195, 120]], { w: 3, color: a.ink, jitter: 0.3, rnd: r });
+    oval(ctx, 85, 180, 15, 15, { fill: a.ink, rnd: r });
+    oval(ctx, 175, 180, 15, 15, { fill: a.ink, rnd: r });
+    pen(ctx, [[35, 200], [225, 200]], { w: 6, color: a.ink, jitter: 0.5, rnd: r });
+  },
+  plane(ctx, r, a) {
+    pen(ctx, [[40, 140], [200, 140], [230, 155], [200, 172], [40, 168]], { w: 4.5, color: a.ink, close: true, jitter: 0.5, rnd: r });
+    pen(ctx, [[110, 140], [140, 85], [160, 85], [150, 140]], { w: 4, color: a.ink, close: true, jitter: 0.4, rnd: r });
+    pen(ctx, [[110, 168], [135, 205], [152, 205], [148, 168]], { w: 4, color: a.ink, close: true, jitter: 0.4, rnd: r });
+    oval(ctx, 60, 152, 6, 6, { fill: a.accent, rnd: r });
+  },
+  bike(ctx, r, a) {
+    oval(ctx, 75, 165, 34, 34, { stroke: a.ink, w: 4, rnd: r });
+    oval(ctx, 185, 165, 34, 34, { stroke: a.ink, w: 4, rnd: r });
+    pen(ctx, [[75, 165], [110, 110], [185, 165], [110, 165], [75, 165]], { w: 4, color: a.ink, jitter: 0.4, rnd: r });
+    pen(ctx, [[110, 110], [150, 110], [185, 165]], { w: 4, color: a.ink, jitter: 0.4, rnd: r });
+    pen(ctx, [[150, 110], [140, 90], [125, 90]], { w: 4, color: a.ink, jitter: 0.3, rnd: r });
+  },
+  road(ctx, r, a) {
+    pen(ctx, [[45, 220], [105, 45], [135, 45], [195, 220]], { w: 5, color: a.ink, close: true, jitter: 0.8, rnd: r });
+    for (let y = 70; y <= 200; y += 26) {
+      const x = 120 + (y - 45) * 0.28;
+      pen(ctx, [[x - 8, y], [x + 8, y]], { w: 5, color: "#e8b93c", jitter: 0.3, rnd: r });
+    }
+  },
+  bridge(ctx, r, a) {
+    pen(ctx, [[25, 150], [235, 150]], { w: 6, color: a.ink, jitter: 0.4, rnd: r });
+    pen(ctx, [[30, 160], [30, 225]], { w: 5, color: a.ink, jitter: 0.4, rnd: r });
+    pen(ctx, [[230, 160], [230, 225]], { w: 5, color: a.ink, jitter: 0.4, rnd: r });
+    for (const x of [70, 110, 150, 190]) pen(ctx, [[x, 150], [x, 195]], { w: 3.5, color: a.ink, jitter: 0.3, rnd: r });
+    pen(ctx, [[40, 105], [235, 150]], { w: 4, color: a.ink, jitter: 0.4, rnd: r });
+    pen(ctx, [[40, 105], [25, 150]], { w: 4, color: a.ink, jitter: 0.4, rnd: r });
+  },
+  cup(ctx, r, a) {
+    pen(ctx, [[70, 80], [85, 200], [165, 200], [180, 80]], { w: 5, color: a.ink, close: true, jitter: 0.5, rnd: r });
+    pen(ctx, [[180, 100], [215, 110], [210, 150], [172, 155]], { w: 4.5, color: a.ink, jitter: 0.4, rnd: r });
+    ctx.fillStyle = "#b07b4f"; ctx.fillRect(85, 100, 80, 18);
+    for (const dx of [-18, 18]) pen(ctx, [[130 + dx, 62], [138 + dx, 38]], { w: 3, color: "#9a9a9a", jitter: 1, rnd: r });
+    oval(ctx, 130, 226, 22, 8, { fill: a.accent, rnd: r });
+  },
+  pizza(ctx, r, a) {
+    pen(ctx, [[130, 40], [40, 200], [220, 200]], { w: 5, color: "#e8b93c", close: true, jitter: 0.8, rnd: r });
+    pen(ctx, [[112, 80], [95, 115], [150, 110]], { w: 3.5, color: "#d7372c", jitter: 0.5, rnd: r });
+    oval(ctx, 130, 150, 12, 12, { fill: "#d7372c", rnd: r });
+    oval(ctx, 165, 175, 10, 10, { fill: "#d7372c", rnd: r });
+    oval(ctx, 95, 175, 10, 10, { fill: "#d7372c", rnd: r });
+  },
+  apple(ctx, r, a) {
+    oval(ctx, 105, 150, 42, 40, { fill: "#d7372c", stroke: a.ink, w: 3.5, rnd: r });
+    oval(ctx, 158, 150, 42, 40, { fill: "#d7372c", stroke: a.ink, w: 3.5, rnd: r });
+    pen(ctx, [[130, 112], [132, 85]], { w: 5, color: "#7a5230", jitter: 0.4, rnd: r });
+    oval(ctx, 152, 88, 18, 9, { fill: "#7fc98f", rot: -0.5, rnd: r });
+  },
+  cake(ctx, r, a) {
+    ctx.fillStyle = "#f7c9d4"; ctx.fillRect(60, 120, 140, 90);
+    ctx.fillStyle = "#fdf1f4"; ctx.fillRect(72, 130, 116, 24);
+    pen(ctx, [[60, 120], [200, 120], [200, 210], [60, 210]], { w: 5, color: a.ink, close: true, jitter: 0.5, rnd: r });
+    pen(ctx, [[130, 120], [130, 95], [140, 88], [124, 78], [134, 68]], { w: 4, color: "#e8b93c", jitter: 0.6, rnd: r });
+    oval(ctx, 134, 62, 7, 9, { fill: "#e8763c", rnd: r });
+  },
+  candy(ctx, r, a) {
+    oval(ctx, 130, 130, 42, 42, { fill: a.accent, stroke: a.ink, w: 4, rnd: r });
+    for (const s of [-1, 1]) {
+      pen(ctx, [[130 + s * 40, 118], [178 + s * 12, 92]], { w: 5, color: a.ink, jitter: 0.5, rnd: r });
+      pen(ctx, [[178 + s * 12, 92], [196 + s * 8, 104], [184 + s * 6, 118], [200 + s * 6, 130], [184 + s * 6, 142], [196 + s * 8, 156], [178 + s * 12, 168]], { w: 3.5, color: a.ink, jitter: 0.6, rnd: r });
+    }
+    pen(ctx, [[112, 112], [148, 148]], { w: 3, color: "#ffffff", jitter: 0.4, rnd: r });
+  },
+  pill(ctx, r, a) {
+    ctx.fillStyle = "#d7372c"; ctx.beginPath(); ctx.roundRect(60, 105, 90, 50, 25); ctx.fill();
+    ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.roundRect(110, 105, 90, 50, 25); ctx.fill();
+    pen(ctx, [[50, 105], [200, 105], [200, 155], [50, 155]], { w: 4, color: a.ink, close: true, jitter: 0.5, rnd: r });
+  },
+  doctor(ctx, r, a) {
+    pen(ctx, [[95, 55], [95, 120], [130, 160]], { w: 5, color: a.ink, jitter: 0.6, rnd: r });
+    pen(ctx, [[165, 55], [165, 120], [130, 160]], { w: 5, color: a.ink, jitter: 0.6, rnd: r });
+    oval(ctx, 130, 185, 30, 30, { fill: a.accent, stroke: a.ink, w: 4, rnd: r });
+    oval(ctx, 130, 185, 12, 12, { fill: "#ffffff", stroke: a.ink, w: 3, rnd: r });
+    pen(ctx, [[160, 185], [205, 185], [205, 220]], { w: 4, color: a.ink, jitter: 0.4, rnd: r });
+    pen(ctx, [[100, 55], [160, 55]], { w: 6, color: a.ink, jitter: 0.3, rnd: r });
+  },
+  tooth(ctx, r, a) {
+    ctx.fillStyle = "#f7e4d4";
+    ctx.beginPath(); ctx.moveTo(75, 70); ctx.bezierCurveTo(75, 40, 185, 40, 185, 70); ctx.bezierCurveTo(195, 120, 170, 130, 165, 175); ctx.bezierCurveTo(160, 215, 140, 215, 140, 175); ctx.bezierCurveTo(138, 150, 122, 150, 120, 175); ctx.bezierCurveTo(118, 215, 98, 215, 95, 175); ctx.bezierCurveTo(88, 130, 70, 120, 75, 70); ctx.fill();
+    ctx.strokeStyle = a.ink; ctx.lineWidth = 4; ctx.stroke();
+  },
+  eye(ctx, r, a) {
+    ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.moveTo(50, 130); ctx.quadraticCurveTo(130, 60, 210, 130); ctx.quadraticCurveTo(130, 200, 50, 130); ctx.fill();
+    pen(ctx, [[50, 130], [210, 130]], { w: 4, color: a.ink, jitter: 0.3, rnd: r });
+    oval(ctx, 130, 130, 34, 34, { fill: "#7fc3e8", stroke: a.ink, w: 4, rnd: r });
+    oval(ctx, 130, 130, 14, 14, { fill: a.ink, rnd: r });
+    oval(ctx, 140, 118, 6, 6, { fill: "#ffffff", rnd: r });
+  },
+  ear(ctx, r, a) {
+    ctx.fillStyle = "#f7c9d4";
+    ctx.beginPath(); ctx.moveTo(100, 60); ctx.quadraticCurveTo(200, 55, 190, 140); ctx.quadraticCurveTo(185, 175, 150, 195); ctx.quadraticCurveTo(120, 210, 115, 175); ctx.quadraticCurveTo(110, 150, 95, 140); ctx.quadraticCurveTo(60, 110, 100, 60); ctx.fill();
+    pen(ctx, [[120, 95], [150, 120], [135, 150]], { w: 4, color: a.ink, jitter: 0.5, rnd: r });
+  },
+  hand(ctx, r, a) {
+    ctx.fillStyle = "#f7c9d4";
+    ctx.beginPath(); ctx.roundRect(90, 100, 80, 95, 24); ctx.fill();
+    for (const x of [92, 114, 136, 158]) { ctx.beginPath(); ctx.roundRect(x, 55, 18, 62, 9); ctx.fill(); }
+    for (const x of [92, 114, 136, 158]) pen(ctx, [[x, 80], [x, 55], [x + 18, 55], [x + 18, 78]], { w: 3, color: a.ink, jitter: 0.3, rnd: r });
+    pen(ctx, [[92, 80], [92, 190], [172, 190], [172, 80]], { w: 4, color: a.ink, jitter: 0.5, rnd: r });
+  },
+  muscle(ctx, r, a) {
+    pen(ctx, [[60, 200], [90, 140], [130, 150]], { w: 26, color: "#f7c9d4", jitter: 0.5, rnd: r });
+    pen(ctx, [[130, 150], [175, 90], [195, 130], [170, 165], [130, 150]], { w: 26, color: "#f7c9d4", jitter: 0.5, rnd: r });
+    oval(ctx, 182, 118, 26, 26, { fill: "#f7c9d4", stroke: a.ink, w: 3, rnd: r });
+    pen(ctx, [[150, 100], [170, 108], [158, 122]], { w: 3, color: "#d7372c", jitter: 0.4, rnd: r });
+  },
+  weight(ctx, r, a) {
+    pen(ctx, [[80, 130], [180, 130]], { w: 8, color: a.ink, jitter: 0.2, rnd: r });
+    for (const x of [45, 68, 178, 201]) { ctx.fillStyle = a.ink; ctx.fillRect(x, 85, 18, 90); }
+    pen(ctx, [[42, 100], [42, 160]], { w: 4, color: a.ink, jitter: 0.2, rnd: r });
+    pen(ctx, [[218, 100], [218, 160]], { w: 4, color: a.ink, jitter: 0.2, rnd: r });
+  },
+  yoga(ctx, r, a) {
+    oval(ctx, 130, 75, 24, 26, { fill: "#f7c9d4", stroke: a.ink, w: 3.5, rnd: r });
+    pen(ctx, [[130, 100], [130, 150]], { w: 6, color: a.ink, jitter: 0.4, rnd: r });
+    pen(ctx, [[130, 130], [95, 160], [70, 190]], { w: 5, color: a.ink, jitter: 0.4, rnd: r });
+    pen(ctx, [[130, 130], [165, 160], [190, 190]], { w: 5, color: a.ink, jitter: 0.4, rnd: r });
+    pen(ctx, [[70, 190], [130, 170], [190, 190]], { w: 5, color: a.ink, jitter: 0.4, rnd: r });
+    pen(ctx, [[100, 105], [80, 145]], { w: 5, color: a.ink, jitter: 0.4, rnd: r });
+    pen(ctx, [[160, 105], [180, 145]], { w: 5, color: a.ink, jitter: 0.4, rnd: r });
+  },
+  shoe(ctx, r, a) {
+    pen(ctx, [[55, 190], [55, 130], [90, 130], [100, 100], [150, 105], [175, 140], [215, 150], [215, 190]], { w: 5, color: a.ink, close: true, jitter: 0.6, rnd: r });
+    ctx.fillStyle = a.accent; ctx.fillRect(60, 155, 150, 30);
+    for (const x of [115, 135]) pen(ctx, [[x, 105], [x + 8, 135]], { w: 3.5, color: "#ffffff", jitter: 0.3, rnd: r });
+    pen(ctx, [[55, 190], [215, 190]], { w: 6, color: a.ink, jitter: 0.3, rnd: r });
+  },
+  flag(ctx, r, a) {
+    pen(ctx, [[70, 35], [70, 225]], { w: 6, color: a.ink, jitter: 0.4, rnd: r });
+    ctx.fillStyle = a.accent;
+    ctx.beginPath(); ctx.moveTo(74, 45); ctx.quadraticCurveTo(130, 30, 150, 55); ctx.quadraticCurveTo(175, 80, 205, 65); ctx.lineTo(200, 125); ctx.quadraticCurveTo(170, 140, 148, 118); ctx.quadraticCurveTo(125, 95, 74, 110); ctx.closePath(); ctx.fill();
+  },
+  map(ctx, r, a) {
+    pen(ctx, [[45, 65], [100, 45], [160, 70], [215, 50], [215, 195], [160, 215], [100, 190], [45, 210]], { w: 5, color: a.ink, close: true, jitter: 0.7, rnd: r });
+    pen(ctx, [[100, 45], [100, 190]], { w: 3, color: a.ink, jitter: 0.4, rnd: r });
+    pen(ctx, [[160, 70], [160, 215]], { w: 3, color: a.ink, jitter: 0.4, rnd: r });
+    pen(ctx, [[60, 130], [90, 110], [130, 140], [180, 120]], { w: 3.5, color: "#d7372c", jitter: 0.6, rnd: r });
+    oval(ctx, 180, 120, 8, 8, { fill: "#d7372c", rnd: r });
+  },
+  anchor(ctx, r, a) {
+    oval(ctx, 130, 55, 18, 18, { stroke: a.ink, w: 5, rnd: r });
+    pen(ctx, [[130, 73], [130, 210]], { w: 6, color: a.ink, jitter: 0.4, rnd: r });
+    pen(ctx, [[95, 105], [165, 105]], { w: 6, color: a.ink, jitter: 0.3, rnd: r });
+    pen(ctx, [[55, 150], [70, 150], [90, 190], [130, 212], [170, 190], [190, 150], [205, 150]], { w: 5, color: a.ink, jitter: 0.6, rnd: r });
+  },
+  boat(ctx, r, a) {
+    pen(ctx, [[55, 150], [205, 150], [180, 195], [80, 195]], { w: 5, color: a.ink, close: true, jitter: 0.6, rnd: r });
+    pen(ctx, [[130, 150], [130, 55]], { w: 5, color: a.ink, jitter: 0.4, rnd: r });
+    ctx.fillStyle = a.accent; ctx.beginPath(); ctx.moveTo(134, 60); ctx.quadraticCurveTo(195, 95, 134, 140); ctx.closePath(); ctx.fill();
+    pen(ctx, [[126, 70], [90, 100], [126, 135]], { w: 3.5, color: a.ink, jitter: 0.5, rnd: r });
+    for (const x of [40, 100, 160, 220]) pen(ctx, [[x - 15, 210], [x, 202], [x + 15, 210]], { w: 3, color: "#4a7fc1", jitter: 0.6, rnd: r });
+  },
+  fish(ctx, r, a) {
+    ctx.fillStyle = "#7fc3e8";
+    ctx.beginPath(); ctx.moveTo(60, 130); ctx.quadraticCurveTo(120, 70, 185, 130); ctx.quadraticCurveTo(120, 190, 60, 130); ctx.fill();
+    pen(ctx, [[60, 130], [185, 130]], { w: 3.5, color: a.ink, jitter: 0.4, rnd: r });
+    pen(ctx, [[190, 130], [225, 105], [225, 155], [190, 130]], { w: 4, color: a.ink, close: true, jitter: 0.5, rnd: r });
+    oval(ctx, 88, 122, 8, 8, { fill: a.ink, rnd: r });
+    pen(ctx, [[130, 105], [140, 85], [150, 108]], { w: 3.5, color: a.ink, jitter: 0.4, rnd: r });
+  },
+  bird(ctx, r, a) {
+    oval(ctx, 130, 150, 45, 38, { fill: "#8fc9e8", stroke: a.ink, w: 4, rnd: r });
+    oval(ctx, 172, 118, 22, 20, { fill: "#8fc9e8", stroke: a.ink, w: 3.5, rnd: r });
+    pen(ctx, [[192, 118], [212, 122], [192, 130]], { w: 3.5, color: "#e8763c", jitter: 0.3, rnd: r });
+    oval(ctx, 176, 114, 4, 4, { fill: a.ink, rnd: r });
+    pen(ctx, [[110, 145], [75, 110], [60, 135]], { w: 4, color: a.ink, jitter: 0.5, rnd: r });
+    pen(ctx, [[120, 155], [90, 185], [105, 200]], { w: 3.5, color: "#e8763c", jitter: 0.4, rnd: r });
+    pen(ctx, [[145, 188], [150, 210]], { w: 3.5, color: "#e8763c", jitter: 0.3, rnd: r });
+  },
+  cat(ctx, r, a) {
+    oval(ctx, 130, 140, 52, 44, { fill: "#f2b6c1", stroke: a.ink, w: 4, rnd: r });
+    pen(ctx, [[92, 112], [82, 72], [118, 95]], { w: 4, color: "#f2b6c1", close: true, jitter: 0.4, rnd: r });
+    pen(ctx, [[168, 112], [178, 72], [142, 95]], { w: 4, color: "#f2b6c1", close: true, jitter: 0.4, rnd: r });
+    oval(ctx, 112, 135, 6, 7, { fill: a.ink, rnd: r });
+    oval(ctx, 148, 135, 6, 7, { fill: a.ink, rnd: r });
+    pen(ctx, [[124, 152], [130, 158], [136, 152]], { w: 3, color: a.ink, jitter: 0.2, rnd: r });
+    for (const s of [-1, 1]) for (const dy of [-4, 4]) pen(ctx, [[168 + s * 8, 145 + dy], [205 + s * 10, 140 + dy * 2]], { w: 2.5, color: a.ink, jitter: 0.3, rnd: r });
+    pen(ctx, [[185, 150], [225, 120], [215, 165]], { w: 5, color: "#f2b6c1", jitter: 0.6, rnd: r });
+  },
+  dog(ctx, r, a) {
+    oval(ctx, 130, 140, 55, 46, { fill: "#e8c99a", stroke: a.ink, w: 4, rnd: r });
+    oval(ctx, 95, 105, 16, 26, { fill: "#c9a06a", rot: 0.5, rnd: r });
+    oval(ctx, 165, 105, 16, 26, { fill: "#c9a06a", rot: -0.5, rnd: r });
+    oval(ctx, 112, 138, 6, 7, { fill: a.ink, rnd: r });
+    oval(ctx, 148, 138, 6, 7, { fill: a.ink, rnd: r });
+    oval(ctx, 130, 165, 13, 10, { fill: a.ink, rnd: r });
+    pen(ctx, [[188, 140], [222, 130], [214, 165]], { w: 5, color: "#e8c99a", jitter: 0.5, rnd: r });
+    pen(ctx, [[72, 140], [38, 130], [46, 165]], { w: 5, color: "#e8c99a", jitter: 0.5, rnd: r });
+  },
+  butterfly(ctx, r, a) {
+    oval(ctx, 90, 105, 40, 48, { fill: "#f2a0bd", stroke: a.ink, w: 3.5, rot: -0.5, rnd: r });
+    oval(ctx, 170, 105, 40, 48, { fill: "#f2a0bd", stroke: a.ink, w: 3.5, rot: 0.5, rnd: r });
+    oval(ctx, 95, 175, 30, 34, { fill: "#f2d76e", stroke: a.ink, w: 3.5, rot: -0.3, rnd: r });
+    oval(ctx, 165, 175, 30, 34, { fill: "#f2d76e", stroke: a.ink, w: 3.5, rot: 0.3, rnd: r });
+    pen(ctx, [[130, 90], [130, 195]], { w: 5, color: a.ink, jitter: 0.3, rnd: r });
+    pen(ctx, [[124, 90], [108, 62]], { w: 3, color: a.ink, jitter: 0.3, rnd: r });
+    pen(ctx, [[136, 90], [152, 62]], { w: 3, color: a.ink, jitter: 0.3, rnd: r });
+    oval(ctx, 88, 100, 9, 9, { fill: "#d7372c", rnd: r });
+    oval(ctx, 172, 100, 9, 9, { fill: "#d7372c", rnd: r });
+  },
+  bee(ctx, r, a) {
+    oval(ctx, 130, 140, 52, 38, { fill: "#f5c84c", stroke: a.ink, w: 4, rnd: r });
+    for (const x of [100, 135, 170]) { ctx.fillStyle = a.ink; ctx.fillRect(x - 5, 104, 10, 72); }
+    oval(ctx, 92, 130, 22, 16, { fill: "#ffffff", stroke: a.ink, w: 3, rot: -0.5, rnd: r });
+    oval(ctx, 168, 130, 22, 16, { fill: "#ffffff", stroke: a.ink, w: 3, rot: 0.5, rnd: r });
+    oval(ctx, 80, 140, 16, 14, { fill: a.ink, rnd: r });
+    pen(ctx, [[180, 150], [210, 165]], { w: 3, color: a.ink, jitter: 0.4, rnd: r });
+  },
+  egg(ctx, r, a) {
+    ctx.fillStyle = "#fdf1e0";
+    ctx.beginPath(); ctx.ellipse(130, 140, 58, 75, 0, 0, Math.PI * 2); ctx.fill();
+    pen(ctx, [[80, 120], [90, 75], [130, 62], [172, 78], [180, 122]], { w: 4, color: a.ink, jitter: 0.5, rnd: r });
+    pen(ctx, [[180, 150], [172, 195], [130, 216], [88, 196], [80, 150]], { w: 4, color: a.ink, jitter: 0.5, rnd: r });
+  },
+  seed(ctx, r, a) {
+    pen(ctx, [[130, 55], [110, 110], [115, 180], [148, 190], [150, 110], [130, 55]], { w: 4, color: "#b07b4f", close: true, jitter: 0.6, rnd: r });
+    ctx.fillStyle = "#b07b4f"; ctx.fillRect(114, 108, 34, 80);
+    pen(ctx, [[105, 185], [155, 185]], { w: 3.5, color: "#8a5d33", jitter: 0.4, rnd: r });
+    pen(ctx, [[130, 60], [138, 40]], { w: 3, color: "#7a5230", jitter: 0.4, rnd: r });
+  },
+  sprout(ctx, r, a) {
+    pen(ctx, [[60, 205], [200, 205]], { w: 5, color: "#b07b4f", jitter: 0.6, rnd: r });
+    ctx.fillStyle = "#b07b4f"; ctx.fillRect(70, 195, 120, 12);
+    pen(ctx, [[130, 195], [130, 130]], { w: 5, color: "#4c8f4c", jitter: 0.4, rnd: r });
+    pen(ctx, [[130, 145], [95, 120], [95, 90], [128, 118]], { w: 3.5, color: "#7fc98f", close: true, jitter: 0.5, rnd: r });
+    pen(ctx, [[130, 130], [165, 105], [165, 75], [132, 103]], { w: 3.5, color: "#7fc98f", close: true, jitter: 0.5, rnd: r });
+  },
+  leaf(ctx, r, a) {
+    pen(ctx, [[70, 190], [110, 80], [170, 60], [190, 110], [150, 195], [70, 190]], { w: 4, color: "#4c8f4c", close: true, jitter: 0.7, rnd: r });
+    pen(ctx, [[75, 185], [130, 135], [170, 75]], { w: 3, color: "#4c8f4c", jitter: 0.4, rnd: r });
+    for (const t of [0.3, 0.55, 0.8]) {
+      const mx = 75 + 95 * t, my = 185 - 110 * t;
+      pen(ctx, [[mx, my], [mx + 28, my + 6]], { w: 2.5, color: "#4c8f4c", jitter: 0.3, rnd: r });
+    }
+  },
+  rainbow(ctx, r, a) {
+    for (const [i, c] of ["#d7372c", "#e8b93c", "#f5d76e", "#7fc98f", "#8fc9e8"].entries()) {
+      ctx.strokeStyle = c; ctx.lineWidth = 10;
+      ctx.beginPath(); ctx.arc(130, 210, 130 - i * 14, Math.PI, 0); ctx.stroke();
+    }
+  },
+  storm(ctx, r, a) {
+    oval(ctx, 90, 105, 42, 30, { fill: "#8a8f98", stroke: a.ink, w: 4, rnd: r });
+    oval(ctx, 145, 95, 44, 34, { fill: "#8a8f98", stroke: a.ink, w: 4, rnd: r });
+    oval(ctx, 185, 115, 32, 24, { fill: "#8a8f98", stroke: a.ink, w: 4, rnd: r });
+    pen(ctx, [[140, 140], [115, 180], [140, 182], [118, 225]], { w: 5, color: "#f5c84c", close: true, jitter: 0.5, rnd: r });
+    for (const x of [70, 200]) pen(ctx, [[x - 6, 150], [x + 6, 128]], { w: 3, color: "#4a7fc1", jitter: 0.6, rnd: r });
+  },
+  snow(ctx, r, a) {
+    for (const [cx, cy, s] of [[95, 95, 1], [185, 90, 0.8], [130, 180, 1.1]]) {
+      for (let i = 0; i < 6; i++) {
+        const t = i * Math.PI / 3;
+        pen(ctx, [[cx, cy], [cx + Math.cos(t) * 34 * s, cy + Math.sin(t) * 34 * s]], { w: 3.5, color: "#8fc9e8", jitter: 0.3, rnd: r });
+      }
+      oval(ctx, cx, cy, 7 * s, 7 * s, { fill: "#8fc9e8", rnd: r });
+    }
+  },
+  umbrella(ctx, r, a) {
+    ctx.fillStyle = a.accent;
+    ctx.beginPath(); ctx.moveTo(35, 135); ctx.arc(130, 135, 95, Math.PI, 0); ctx.closePath(); ctx.fill();
+    pen(ctx, [[35, 135], [60, 118], [95, 132], [130, 116], [165, 132], [200, 118], [225, 135]], { w: 4, color: a.ink, jitter: 0.5, rnd: r });
+    pen(ctx, [[130, 40], [130, 190]], { w: 5, color: a.ink, jitter: 0.3, rnd: r });
+    pen(ctx, [[130, 190], [115, 215], [135, 222]], { w: 4, color: a.ink, jitter: 0.3, rnd: r });
+  },
+  chair(ctx, r, a) {
+    ctx.fillStyle = a.accent; ctx.fillRect(92, 97, 78, 50);
+    pen(ctx, [[90, 45], [90, 150]], { w: 6, color: a.ink, jitter: 0.4, rnd: r });
+    pen(ctx, [[88, 150], [175, 150], [175, 225]], { w: 5, color: a.ink, jitter: 0.4, rnd: r });
+    pen(ctx, [[170, 150], [170, 225]], { w: 5, color: a.ink, jitter: 0.3, rnd: r });
+    pen(ctx, [[95, 150], [95, 225]], { w: 5, color: a.ink, jitter: 0.3, rnd: r });
+  },
+  table(ctx, r, a) {
+    ctx.fillStyle = "#b07b4f"; ctx.fillRect(42, 96, 176, 10);
+    pen(ctx, [[40, 101], [220, 101]], { w: 3, color: a.ink, jitter: 0.3, rnd: r });
+    pen(ctx, [[55, 106], [55, 210]], { w: 6, color: a.ink, jitter: 0.3, rnd: r });
+    pen(ctx, [[205, 106], [205, 210]], { w: 6, color: a.ink, jitter: 0.3, rnd: r });
+    pen(ctx, [[130, 106], [130, 185]], { w: 5, color: a.ink, jitter: 0.3, rnd: r });
+  },
+  door(ctx, r, a) {
+    pen(ctx, [[70, 40], [190, 40], [190, 220], [70, 220]], { w: 5, color: "#b07b4f", close: true, jitter: 0.6, rnd: r });
+    ctx.fillStyle = a.accent; ctx.fillRect(76, 48, 108, 166);
+    oval(ctx, 170, 135, 6, 6, { fill: "#f5d76e", rnd: r });
+    pen(ctx, [[100, 48], [100, 214]], { w: 3, color: a.ink, jitter: 0.3, rnd: r });
+  },
+  window(ctx, r, a) {
+    pen(ctx, [[50, 55], [210, 55], [210, 185], [50, 185]], { w: 6, color: "#b07b4f", close: true, jitter: 0.5, rnd: r });
+    ctx.fillStyle = "#bfe3f2"; ctx.fillRect(58, 63, 144, 114);
+    pen(ctx, [[130, 63], [130, 177]], { w: 4, color: "#b07b4f", jitter: 0.3, rnd: r });
+    pen(ctx, [[58, 120], [202, 120]], { w: 4, color: "#b07b4f", jitter: 0.3, rnd: r });
+    oval(ctx, 185, 80, 12, 12, { fill: "#f5c84c", rnd: r });
+    oval(ctx, 95, 150, 26, 14, { fill: "#7fc98f", rnd: r });
+  },
+  ladder(ctx, r, a) {
+    pen(ctx, [[90, 40], [70, 220]], { w: 6, color: a.ink, jitter: 0.4, rnd: r });
+    pen(ctx, [[170, 40], [190, 220]], { w: 6, color: a.ink, jitter: 0.4, rnd: r });
+    for (const y of [60, 100, 140, 180]) {
+      const t = (y - 40) / 180;
+      pen(ctx, [[90 - 20 * t, y], [170 + 20 * t, y]], { w: 5, color: "#e8b93c", jitter: 0.3, rnd: r });
+    }
+  },
+  tool(ctx, r, a) {
+    pen(ctx, [[55, 45], [85, 45], [85, 75], [70, 75]], { w: 4.5, color: "#8a8f98", close: true, jitter: 0.4, rnd: r });
+    pen(ctx, [[70, 75], [165, 175]], { w: 8, color: "#b07b4f", jitter: 0.4, rnd: r });
+    pen(ctx, [[195, 50], [175, 80], [160, 65], [150, 95], [175, 110], [205, 80], [215, 55]], { w: 5, color: "#8a8f98", close: true, jitter: 0.5, rnd: r });
+    pen(ctx, [[160, 95], [95, 200]], { w: 8, color: "#b07b4f", jitter: 0.4, rnd: r });
+  },
+  bulb(ctx, r, a) {
+    pen(ctx, [[130, 25], [130, 55]], { w: 4, color: a.ink, jitter: 0.3, rnd: r });
+    pen(ctx, [[112, 55], [148, 55], [142, 75], [118, 75]], { w: 4, color: "#8a8f98", close: true, jitter: 0.4, rnd: r });
+    oval(ctx, 130, 115, 38, 45, { fill: "#f5d76e", stroke: "#e8b93c", w: 4, rnd: r });
+    pen(ctx, [[120, 95], [130, 112], [140, 95]], { w: 3, color: "#e8b93c", jitter: 0.4, rnd: r });
+    for (const [dx, dy] of [[-60, -30], [60, -30], [0, -70]]) pen(ctx, [[130, 115], [130 + dx, 115 + dy]], { w: 3, color: "#e8b93c", jitter: 1, rnd: r });
+  },
+  plug(ctx, r, a) {
+    ctx.fillStyle = "#f7f7f7"; ctx.fillRect(60, 100, 80, 60);
+    pen(ctx, [[60, 100], [140, 100], [140, 160], [60, 160]], { w: 4.5, color: a.ink, close: true, jitter: 0.4, rnd: r });
+    for (const y of [118, 142]) pen(ctx, [[140, y], [185, y]], { w: 6, color: "#e8b93c", jitter: 0.3, rnd: r });
+    pen(ctx, [[60, 122], [30, 122]], { w: 5, color: a.ink, jitter: 0.2, rnd: r });
+    pen(ctx, [[60, 138], [30, 138]], { w: 5, color: a.ink, jitter: 0.2, rnd: r });
+    pen(ctx, [[30, 112], [30, 148]], { w: 4, color: a.ink, jitter: 0.3, rnd: r });
+  },
+  robot(ctx, r, a) {
+    pen(ctx, [[95, 85], [165, 85], [165, 155], [95, 155]], { w: 5, color: "#8a8f98", close: true, jitter: 0.5, rnd: r });
+    pen(ctx, [[110, 55], [150, 55]], { w: 5, color: a.ink, jitter: 0.3, rnd: r });
+    oval(ctx, 130, 45, 8, 8, { fill: "#d7372c", rnd: r });
+    oval(ctx, 115, 110, 10, 12, { fill: "#8fc9e8", stroke: a.ink, w: 3, rnd: r });
+    oval(ctx, 145, 110, 10, 12, { fill: "#8fc9e8", stroke: a.ink, w: 3, rnd: r });
+    pen(ctx, [[112, 138], [148, 138]], { w: 3.5, color: a.ink, jitter: 0.3, rnd: r });
+    pen(ctx, [[95, 100], [65, 120], [70, 150]], { w: 4.5, color: "#8a8f98", jitter: 0.4, rnd: r });
+    pen(ctx, [[165, 100], [195, 120], [190, 150]], { w: 4.5, color: "#8a8f98", jitter: 0.4, rnd: r });
+    pen(ctx, [[112, 155], [112, 205]], { w: 5, color: a.ink, jitter: 0.3, rnd: r });
+    pen(ctx, [[148, 155], [148, 205]], { w: 5, color: a.ink, jitter: 0.3, rnd: r });
+    pen(ctx, [[100, 205], [124, 205]], { w: 6, color: a.ink, jitter: 0.2, rnd: r });
+    pen(ctx, [[136, 205], [160, 205]], { w: 6, color: a.ink, jitter: 0.2, rnd: r });
+  },
+  gear(ctx, r, a) {
+    oval(ctx, 130, 130, 55, 55, { stroke: a.ink, w: 8, rnd: r });
+    oval(ctx, 130, 130, 22, 22, { fill: a.accent, stroke: a.ink, w: 4, rnd: r });
+    for (let i = 0; i < 8; i++) {
+      const t = i * Math.PI / 4;
+      ctx.fillStyle = a.ink; ctx.fillRect(130 + Math.cos(t) * 52 - 7, 130 + Math.sin(t) * 52 - 7, 14, 14);
+    }
+  },
+  magnet(ctx, r, a) {
+    ctx.strokeStyle = "#d7372c"; ctx.lineWidth = 22;
+    ctx.beginPath(); ctx.arc(130, 120, 48, Math.PI, Math.PI * 1.9); ctx.stroke();
+    for (const s of [-1, 1]) { ctx.fillStyle = "#8a8f98"; ctx.fillRect(130 + s * 48 - 11, 120, 22, 42); }
+    for (const [x, y] of [[100, 200], [160, 200], [118, 225], [148, 225]]) pen(ctx, [[x - 10, y], [x + 10, y]], { w: 3, color: "#8a8f98", jitter: 0.4, rnd: r });
+  },
+  atom(ctx, r, a) {
+    oval(ctx, 130, 130, 12, 12, { fill: "#d7372c", rnd: r });
+    for (const t of [0, 0.6, 1.2]) {
+      ctx.save(); ctx.translate(130, 130); ctx.rotate(t);
+      ctx.strokeStyle = a.ink; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.ellipse(0, 0, 85, 30, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+    oval(ctx, 130, 45, 6, 6, { fill: a.accent, rnd: r });
+  },
+  dna(ctx, r, a) {
+    for (let y = 45; y <= 215; y += 17) {
+      const x1 = 95 + Math.sin(y * 0.09) * 30, x2 = 165 - Math.sin(y * 0.09) * 30;
+      pen(ctx, [[x1, y], [x2, y]], { w: 3.5, color: "#8a8f98", jitter: 0.3, rnd: r });
+    }
+    for (let y = 45; y <= 215; y += 6) {
+      oval(ctx, 95 + Math.sin(y * 0.09) * 30, y, 2.5, 2.5, { fill: "#d7372c", rnd: r });
+      oval(ctx, 165 - Math.sin(y * 0.09) * 30, y, 2.5, 2.5, { fill: "#8fc9e8", rnd: r });
+    }
+  },
+  telescope(ctx, r, a) {
+    pen(ctx, [[80, 100], [175, 55]], { w: 20, color: "#8a8f98", jitter: 0.3, rnd: r });
+    pen(ctx, [[170, 50], [200, 40]], { w: 26, color: a.accent, jitter: 0.3, rnd: r });
+    pen(ctx, [[90, 120], [110, 130]], { w: 16, color: "#8a8f98", jitter: 0.3, rnd: r });
+    pen(ctx, [[110, 125], [95, 210]], { w: 6, color: a.ink, jitter: 0.3, rnd: r });
+    pen(ctx, [[75, 210], [115, 210]], { w: 7, color: a.ink, jitter: 0.3, rnd: r });
+    oval(ctx, 50, 55, 5, 5, { fill: "#f5c84c", rnd: r });
+    oval(ctx, 35, 85, 4, 4, { fill: "#f5c84c", rnd: r });
+  },
+  camera(ctx, r, a) {
+    pen(ctx, [[45, 90], [105, 90], [115, 70], [150, 70], [160, 90], [215, 90], [215, 190], [45, 190]], { w: 5, color: a.ink, close: true, jitter: 0.5, rnd: r });
+    oval(ctx, 130, 140, 42, 38, { fill: a.accent, stroke: a.ink, w: 4, rnd: r });
+    oval(ctx, 130, 140, 20, 18, { fill: "#ffffff", stroke: a.ink, w: 3, rnd: r });
+    oval(ctx, 190, 105, 7, 7, { fill: "#d7372c", rnd: r });
+  },
+  music(ctx, r, a) {
+    oval(ctx, 90, 185, 26, 18, { fill: a.accent, stroke: a.ink, w: 4, rnd: r });
+    oval(ctx, 175, 170, 26, 18, { fill: a.accent, stroke: a.ink, w: 4, rnd: r });
+    pen(ctx, [[115, 180], [115, 70]], { w: 5, color: a.ink, jitter: 0.2, rnd: r });
+    pen(ctx, [[200, 165], [200, 55]], { w: 5, color: a.ink, jitter: 0.2, rnd: r });
+    pen(ctx, [[115, 70], [200, 55]], { w: 5, color: a.ink, jitter: 0.3, rnd: r });
+  },
+  guitar(ctx, r, a) {
+    oval(ctx, 120, 175, 55, 50, { fill: "#b07b4f", stroke: a.ink, w: 4, rnd: r });
+    oval(ctx, 120, 175, 20, 18, { fill: "#3a2a1a", rnd: r });
+    pen(ctx, [[128, 132], [150, 45]], { w: 10, color: "#b07b4f", jitter: 0.3, rnd: r });
+    pen(ctx, [[142, 38], [162, 38]], { w: 12, color: "#3a2a1a", jitter: 0.3, rnd: r });
+    for (const dx of [-4, 4]) pen(ctx, [[124 + dx, 195], [150 + dx, 45]], { w: 1.5, color: "#f5d76e", jitter: 0.2, rnd: r });
+  },
+  mic(ctx, r, a) {
+    oval(ctx, 130, 85, 32, 40, { fill: "#8a8f98", stroke: a.ink, w: 4, rnd: r });
+    for (const y of [70, 85, 100]) pen(ctx, [[108, y], [152, y]], { w: 2.5, color: a.ink, jitter: 0.2, rnd: r });
+    pen(ctx, [[130, 125], [130, 185]], { w: 5, color: a.ink, jitter: 0.3, rnd: r });
+    pen(ctx, [[105, 185], [155, 185]], { w: 7, color: a.ink, jitter: 0.3, rnd: r });
+    for (const s of [-1, 1]) pen(ctx, [[130 + s * 34, 70], [130 + s * 55, 45]], { w: 3, color: "#4a7fc1", jitter: 0.5, rnd: r });
+  },
+  headphone(ctx, r, a) {
+    pen(ctx, [[60, 140], [60, 100], [130, 45], [200, 100], [200, 140]], { w: 7, color: a.ink, jitter: 0.5, rnd: r });
+    for (const s of [-1, 1]) {
+      ctx.fillStyle = a.accent; ctx.beginPath(); ctx.roundRect(130 + s * 70 - 20, 130, 40, 62, 16); ctx.fill();
+      pen(ctx, [[110 + s * 70, 130], [150 + s * 70, 130], [150 + s * 70, 192], [110 + s * 70, 192]], { w: 4, color: a.ink, close: true, jitter: 0.4, rnd: r });
+    }
+  },
+  tv(ctx, r, a) {
+    pen(ctx, [[45, 60], [215, 60], [215, 175], [45, 175]], { w: 5, color: a.ink, close: true, jitter: 0.5, rnd: r });
+    ctx.fillStyle = a.accent; ctx.fillRect(55, 70, 150, 95);
+    pen(ctx, [[110, 175], [95, 210], [165, 210], [150, 175]], { w: 4.5, color: a.ink, close: true, jitter: 0.4, rnd: r });
+    pen(ctx, [[85, 210], [175, 210]], { w: 5, color: a.ink, jitter: 0.3, rnd: r });
+    oval(ctx, 205, 168, 4, 4, { fill: "#d7372c", rnd: r });
+  },
+  bank(ctx, r, a) {
+    pen(ctx, [[40, 110], [130, 50], [220, 110]], { w: 5, color: a.ink, close: true, jitter: 0.5, rnd: r });
+    for (const x of [60, 105, 150, 195]) pen(ctx, [[x, 112], [x, 195]], { w: 5, color: "#b07b4f", jitter: 0.3, rnd: r });
+    pen(ctx, [[40, 195], [220, 195]], { w: 6, color: a.ink, jitter: 0.3, rnd: r });
+    pen(ctx, [[40, 112], [220, 112]], { w: 4, color: a.ink, jitter: 0.3, rnd: r });
+    oval(ctx, 130, 82, 14, 14, { fill: "#f5d76e", stroke: a.ink, w: 3, rnd: r });
+  },
 };
 
 export const PROP_NAMES = Object.keys(PROPS);
@@ -438,6 +925,73 @@ const PROP_WORDS = {
   laptop: ["computer", "work", "office", "job", "study", "online", "type", "काम", "लैपटॉप", "ऑफिस"],
   battery: ["energy", "tired", "charge", "power", "drain", "recharge", "ऊर्जा", "थक", "बैटरी", "चार्ज"],
   medal: ["medal", "honor", "first", "winner", "rank", "score", "सम्मान", "जीत", "पदक"],
+  clock: ["clock", "watch", "oclock", "hour", "minute", "punctual", "घड़ी", "समय पर"],
+  water: ["water", "drink", "thirst", "hydrat", "glass", "पानी", "प्यास", "तरल"],
+  exam: ["exam", "test", "paper", "result", "marks", "grade", "quiz", "syllabus", "परीक्षा", "पेपर", "अंक", "परिणाम", "रिज़ल्ट"],
+  bed: ["bed", "sleep", "nap", "rest", "tired", "lazy", "relax", "बिस्तर", "सोना", "नींद", "आराम", "थक"],
+  sun: ["sun", "morning", "daylight", "summer", "sunrise", "सूरज", "सुबह", "धूप", "गर्मी"],
+  flower: ["flower", "bloom", "garden", "rose", "beauty", "फूल", "बाग़", "गुलाब", "सुंदर"],
+  car: ["car", "drive", "vehicle", "transport", "road trip", "कार", "गाड़ी", "ड्राइव"],
+  bus: ["bus", "commute", "public transport", "बस", "सवारी"],
+  train: ["train", "railway", "station", "ट्रेन", "रेल", "स्टेशन"],
+  plane: ["plane", "flight", "fly", "air", "airport", "travel", "हवाई", "उड़ान", "जहाज़", "यात्रा"],
+  bike: ["bike", "cycle", "bicycle", "ride", "साइकिल", "बाइक"],
+  road: ["road", "path", "way", "route", "street", "सड़क", "रास्ता", "दिशा"],
+  bridge: ["bridge", "connect", "link", "join", "relation", "पुल", "जोड़", "रिश्ता"],
+  cup: ["tea", "coffee", "chai", "cup", "break", "refresh", "mug", "चाय", "कॉफ़ी", "कप", "मुग़"],
+  pizza: ["pizza", "junk", "fast food", "cheat", "जंक", "पिज़्ज़ा"],
+  apple: ["apple", "fruit", "healthy", "diet", "vitamin", "सेब", "फल", "सेहत", "विटामिन"],
+  cake: ["cake", "birthday", "party", "anniversary", "केक", "जन्मदिन", "पार्टी"],
+  candy: ["candy", "sweet", "sugar", "chocolate", "dessert", "मिठाई", "चॉकलेट", "शक्कर"],
+  pill: ["medicine", "pill", "cure", "sick", "ill", "fever", "दवा", "बीमार", "बुख़ार"],
+  doctor: ["doctor", "hospital", "clinic", "checkup", "nurse", "डॉक्टर", "अस्पताल", "इलाज"],
+  tooth: ["tooth", "teeth", "dental", "brush", "दांत", "मुस्कान"],
+  eye: ["eye", "vision", "observe", "stare", "आंख", "नज़र", "देख"],
+  ear: ["ear", "listen", "hear", "sound", "noise", "कान", "सुन", "आवाज़"],
+  hand: ["hand", "help", "support", "share", "high five", "हाथ", "मदद", "सहयोग"],
+  muscle: ["muscle", "strong", "strength", "gym", "power", "fitness", "मज़बूत", "ताक़त", "जिम", "मसल"],
+  weight: ["weight", "dumbbell", "workout", "exercise", "lift", "वज़न", "कसरत", "व्यायाम"],
+  yoga: ["yoga", "meditate", "meditation", "calm", "breathe", "peace", "योग", "ध्यान", "शांति", "सांस"],
+  shoe: ["run", "running", "jog", "sprint", "shoe", "दौड़", "जूता", "भाग"],
+  flag: ["flag", "finish", "country", "nation", "independence", "झंडा", "देश", "आज़ादी"],
+  map: ["map", "navigate", "explore", "location", "नक्शा", "जगह"],
+  anchor: ["anchor", "steady", "stable", "grounded", "लंगर", "स्थिर"],
+  boat: ["boat", "sail", "sea", "ocean", "river", "नाव", "समुद्र", "नदी"],
+  fish: ["fish", "swim", "मछली", "तैर"],
+  bird: ["bird", "freedom", "chirp", "sky", "चिड़िया", "पंछी", "आज़ाद"],
+  cat: ["cat", "pet", "cute", "बिल्ली", "पालतू"],
+  dog: ["dog", "loyal", "faithful", "कुत्ता", "वफ़ादार"],
+  butterfly: ["butterfly", "transform", "metamorphosis", "तितली", "बदलाव"],
+  bee: ["bee", "busy", "diligent", "hive", "मधुमक्खी", "व्यस्त", "मेहनत"],
+  egg: ["egg", "breakfast", "protein", "अंडा", "नाश्ता"],
+  seed: ["seed", "sow", "small start", "बीज", "शुरुआत", "बोना"],
+  sprout: ["sprout", "early", "progress", "अंकुर", "बढ़ना", "विकास"],
+  leaf: ["leaf", "green", "environment", "पत्ता", "प्रकृति", "हरा"],
+  rainbow: ["rainbow", "hope", "colorful", "इंद्रधनुष", "उम्मीद", "रंग"],
+  storm: ["storm", "crisis", "chaos", "hard time", "तूफ़ान", "संकट", "मुसीबत"],
+  snow: ["snow", "winter", "cold", "freeze", "बर्फ़", "सर्दी", "ठंड"],
+  umbrella: ["umbrella", "prepare", "safety", "छाता", "बचाव", "तैयार"],
+  chair: ["chair", "sit", "seat", "कुर्सी", "बैठ"],
+  table: ["table", "desk", "workspace", "organize", "मेज़", "डेस्क", "व्यवस्थित"],
+  door: ["door", "opportunity", "chance", "close", "दरवाज़ा", "मौक़ा", "अवसर"],
+  window: ["window", "view", "outside", "fresh air", "खिड़की", "नज़ारा", "हवा"],
+  ladder: ["ladder", "step up", "climb", "level up", "promote", "सीढ़ी", "ऊपर", "तरक्की"],
+  tool: ["tool", "fix", "repair", "build", "create", "मरम्मत", "ठीक", "बनाना", "औज़ार"],
+  bulb: ["bulb", "light", "lamp", "bright", "dark", "glow", "बल्ब", "रोशनी", "उजाला"],
+  plug: ["plug", "charge", "electric", "energy connect", "प्लग", "बिजली", "चार्ज"],
+  robot: ["robot", "ai", "automation", "machine", "future tech", "रोबोट", "मशीन", "AI"],
+  gear: ["gear", "system", "process", "mechanism", "workflow", "गियर", "सिस्टम", "प्रक्रिया"],
+  magnet: ["magnet", "attract", "pull", "charm", "चुंबक", "खिंचाव", "आकर्षण"],
+  atom: ["atom", "science", "physics", "research", "nuclear", "विज्ञान", "रिसर्च", "परमाणु"],
+  dna: ["dna", "gene", "biology", "heredity", "blood", "जीन", "DNA", "ख़ून"],
+  telescope: ["telescope", "stars", "space", "galaxy", "दूरबीन", "तारे", "अंतरिक्ष"],
+  camera: ["camera", "photo", "capture", "picture", "कैमरा", "तस्वीर", "याद"],
+  music: ["music", "song", "melody", "tune", "rhythm", "संगीत", "गाना", "धुन"],
+  guitar: ["guitar", "instrument", "band", "strings", "गिटार", "बाजा"],
+  mic: ["mic", "microphone", "speak", "stage", "podcast", "speech", "माइक", "बोल", "भाषण"],
+  headphone: ["headphone", "audio", "private listen", "हेडफ़ोन"],
+  tv: ["tv", "television", "show", "serial", "टीवी", "धारावाहिक"],
+  bank: ["bank", "loan", "account", "interest", "deposit", "बैंक", "खाता", "क़र्ज़", "जमा"],
 };
 const POSE_WORDS = {
   walk: ["go", "come", "walk", "journey", "move", "travel", "start", "begin", "run", "leave", "follow", "चल", "जा", "शुरू", "यात्रा", "दौड़"],
@@ -469,7 +1023,7 @@ export function chooseProps(words, seed, count = 1) {
   const picks = [];
   const hit = wordBankHit(words, PROP_WORDS);
   if (hit) picks.push(hit);
-  const spares = ["star", "idea", "trophy", "target", "brain", "coins", "rocket", "medal", "book", "chart", "time", "calendar"];
+  const spares = ["star", "idea", "trophy", "target", "brain", "coins", "rocket", "medal", "book", "chart", "time", "calendar", "bulb", "flag", "globe", "candy"];
   while (picks.length < count) picks.push(spares[(seed + picks.length) % spares.length]);
   return picks.slice(0, count);
 }
